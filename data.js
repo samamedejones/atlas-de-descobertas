@@ -6,5 +6,6 @@ var DATA=[
 {n:"Argentina",iso:"ar",c:"América do Sul",id:"ARG-001",i:[["Cultura","Uma pessoa de Rosário disse que a cidade é a “capital do Fernet”."],["Bebidas","Fernet é uma bebida alcoólica amarga, feita à base de ervas e especiarias. Na Argentina, costuma ser misturada com refrigerante de cola."],["Esportes","Torce para o River Plate."]]},
 {n:"Filipinas",iso:"ph",c:"Ásia",id:"PHI-001",i:[["Geografia","Mora em Taguig, na região metropolitana de Manila (Metro Manila)."]]},
 {n:"Índia",iso:"in",c:"Ásia",id:"IND-001",i:[["Geografia","Mora em Kerala, no sul da Índia."]]},
-{n:"Malásia",iso:"my",c:"Ásia",id:"MYS-001",i:[["Geografia","Mora em Sabah, na ilha de Bornéu."],["Região","Sudeste Asiático."]]}
+{n:"Malásia",iso:"my",c:"Ásia",id:"MYS-001",i:[["Geografia","Mora em Sabah, na ilha de Bornéu."],["Região","Sudeste Asiático."]]},
+{n:"Japão",iso:"jp",c:"Ásia",id:"JAP-001",i:[["Cultura","A cultura dos animes é muito forte no país."],["Cultura","O anime preferido dele é Jujutsu Kaisen."],["Sociedade","Comentou que as pessoas são mais baixas e que costumam ter a pele mais saudável."]]}
 ];
