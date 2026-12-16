@@ -7,5 +7,6 @@ var DATA=[
 {n:"Filipinas",iso:"ph",c:"Ásia",id:"PHI-001",i:[["Geografia","Mora em Taguig, na região metropolitana de Manila (Metro Manila)."]]},
 {n:"Índia",iso:"in",c:"Ásia",id:"IND-001",i:[["Geografia","Mora em Kerala, no sul da Índia."]]},
 {n:"Malásia",iso:"my",c:"Ásia",id:"MYS-001",i:[["Geografia","Mora em Sabah, na ilha de Bornéu."],["Região","Sudeste Asiático."]]},
-{n:"Japão",iso:"jp",c:"Ásia",id:"JAP-001",i:[["Cultura","A cultura dos animes é muito forte no país."],["Cultura","O anime preferido dele é Jujutsu Kaisen."],["Sociedade","Comentou que as pessoas são mais baixas e que costumam ter a pele mais saudável."]]}
+{n:"Japão",iso:"jp",c:"Ásia",id:"JAP-001",i:[["Cultura","A cultura dos animes é muito forte no país."],["Cultura","O anime preferido dele é Jujutsu Kaisen."],["Sociedade","Comentou que as pessoas são mais baixas e que costumam ter a pele mais saudável."]]},
+{n:"Estados Unidos",iso:"us",c:"América do Norte",id:"USA-001",i:[["Geografia","Mora no interior dos Estados Unidos."],["Sociedade","Tem um amigo brasileiro e comentou que, onde mora, há muitos brasileiros."]]}
 ];
