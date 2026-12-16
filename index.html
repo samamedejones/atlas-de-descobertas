@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Atlas de Descobertas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#e9eff1;--surface:#f7fafb;--ink:#12283a;--muted:#55697a;--line:#c5d3da;--accent:#0f6b73;--tag:#d6e6e8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b26;--surface:#162636;--ink:#e6eef3;--muted:#92a8b8;--line:#2a4054;--accent:#5cc2c9;--tag:#1e3a4b}}
+:root[data-theme="dark"]{--bg:#0f1b26;--surface:#162636;--ink:#e6eef3;--muted:#92a8b8;--line:#2a4054;--accent:#5cc2c9;--tag:#1e3a4b}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+header{padding:56px 24px 32px;max-width:1040px;margin:0 auto}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);letter-spacing:-.02em}
+header p{max-width:52ch;color:var(--muted);font-size:1.05rem;margin:14px 0 0}
+.stats{display:flex;gap:28px;margin-top:22px;font-family:Fraunces,Georgia,serif;font-size:1.1rem}
+.stats b{font-size:1.9rem;font-weight:600;color:var(--accent);margin-right:6px}
+.layout{max-width:1040px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:200px 1fr;gap:40px}
+nav{position:sticky;top:16px;align-self:start;font-size:.95rem}
+nav h3{font:600 .95rem Fraunces,Georgia,serif;margin:18px 0 6px;color:var(--muted)}
+nav a{display:block;padding:3px 0;color:var(--ink);text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--accent);text-decoration:underline}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 14px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.filters button:focus-visible,nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section.country{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:28px 30px;margin-bottom:22px}
+section.country h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.meta{color:var(--muted);font-size:.9rem;margin:6px 0 18px}
+.meta span{background:var(--tag);padding:2px 10px;border-radius:4px;margin-right:8px}
+dl{margin:0}
+.row{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+dt{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--accent)}
+dd{margin:0}
+.note{max-width:60ch;color:var(--muted);font-size:.9rem;margin-top:36px}
+.empty{color:var(--muted);display:none}
+.flag{width:44px;height:29px;border:1px solid var(--line);border-radius:3px;vertical-align:-3px;margin-right:12px}
+nav .flag{width:22px;height:15px;margin-right:8px;vertical-align:-2px}
+.person{margin-top:16px}
+.code{margin:0 0 4px;font-weight:600;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{position:static}.row{grid-template-columns:1fr;gap:2px}}
+html:root:root:root{--bg:#f3eefa;--surface:#fff;--ink:#1f1b3a;--muted:#5d5878;--line:#ddd5ec;--accent:#ff5a1f;--tag:#e3daf0}
+@media (prefers-color-scheme:dark){html:root:root:root:not([data-theme="light"]){--bg:#17132b;--surface:#221d3d;--ink:#f1edfb;--muted:#a9a2c7;--line:#383158;--accent:#ff8a5c;--tag:#2f2850}}
+html:root:root:root[data-theme="dark"]{--bg:#17132b;--surface:#221d3d;--ink:#f1edfb;--muted:#a9a2c7;--line:#383158;--accent:#ff8a5c;--tag:#2f2850}
+body{overflow-x:hidden}
+h1,h2,dt,nav h3,.stats,.code{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif}
+h1{font-weight:800;font-size:clamp(2.8rem,9vw,5.6rem);letter-spacing:-.03em;line-height:.95;max-width:9em}
+h2{font-weight:800;letter-spacing:-.02em}
+header{position:relative;padding-top:64px}
+header>*{position:relative;z-index:1}
+header::before,header::after{content:"";position:absolute;z-index:0;pointer-events:none}
+header::before{width:260px;height:240px;right:-30px;top:-10px;background:#c8f169;clip-path:url(#b2)}
+header::after{width:120px;height:120px;right:230px;top:170px;background:#f4a3d6;clip-path:url(#b3)}
+.stats b{font-size:2.6rem;font-weight:800;color:var(--accent)}
+.collage{display:flex;flex-wrap:wrap;margin-top:30px;max-width:780px;padding-bottom:12px}
+.collage .flag{width:clamp(76px,15vw,124px);height:clamp(76px,15vw,124px);margin:0 -8px -10px 0}
+.collage .flag:nth-child(even){transform:rotate(-8deg) translateY(10px)}
+.collage .flag:nth-child(3n){transform:rotate(10deg)}
+nav a{display:flex;align-items:center;padding:4px 0;font-weight:600}
+.filters button{border:2px solid var(--ink);font-weight:600}
+.filters button[aria-pressed="true"]{background:#c8f169;color:#1f1b3a;border-color:var(--ink)}
+section.country{position:relative;overflow:hidden;background:color-mix(in srgb,var(--c1,#8a84a8) 16%,var(--surface));border:0;border-radius:28px;padding:30px 32px}
+section.country::after{content:"";position:absolute;right:-24px;top:-24px;width:150px;height:140px;background:var(--c2,#c8f169);opacity:.85;clip-path:url(#b1);pointer-events:none}
+section.country>*{position:relative;z-index:1}
+section.country h2{display:flex;align-items:center}
+.flag{width:76px;height:76px;border:0;border-radius:0;margin:0 14px 0 0;object-fit:cover}
+nav .flag{width:28px;height:28px;margin-right:8px}
+.meta span{background:var(--surface)}
+.person{background:var(--surface);border-radius:18px;padding:14px 20px 8px;margin-top:14px}
+.code{display:inline-block;background:var(--ink);color:var(--bg);padding:2px 12px;border-radius:999px;font-size:.85rem}
+.row:first-child{border-top:0}
+dt{color:var(--ink)}
+@media(max-width:760px){section.country{padding:22px 18px}.flag{width:60px;height:60px}nav .flag{width:28px;height:28px}header::before{width:150px;height:140px}header::after{display:none}}
+header::before,header::after{display:none}
+header .art{position:absolute;right:-50px;top:10px;width:min(54vw,470px);z-index:0;pointer-events:none}
+section.country::after{display:none}
+section.country>.sq{position:absolute;right:-8px;top:-6px;width:170px;transform:rotate(6deg);pointer-events:none;z-index:0}
+.flag{width:64px;height:auto;aspect-ratio:3/2;border:1px solid var(--line);border-radius:6px;margin:0 16px 0 0}
+nav .flag{width:30px;height:auto;margin-right:10px}
+.collage .flag{width:clamp(84px,16vw,132px);height:auto;margin:0 6px 10px 0;box-shadow:0 2px 0 var(--ink)}
+@media(max-width:760px){header .art{width:80vw;top:0;opacity:.45}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="b1" clipPathUnits="objectBoundingBox"><path d="M0.52,0.03 C0.78,-0.02 1.0,0.22 0.96,0.48 C0.93,0.7 0.99,0.9 0.74,0.97 C0.5,1.03 0.3,0.92 0.12,0.8 C-0.04,0.68 0.0,0.4 0.1,0.25 C0.2,0.08 0.34,0.06 0.52,0.03Z"/></clipPath>
+<clipPath id="b2" clipPathUnits="objectBoundingBox"><path d="M0.3,0.05 C0.55,-0.03 0.7,0.15 0.88,0.2 C1.02,0.25 1.0,0.55 0.92,0.72 C0.84,0.9 0.62,1.0 0.4,0.96 C0.15,0.92 -0.02,0.75 0.03,0.5 C0.07,0.3 0.12,0.1 0.3,0.05Z"/></clipPath>
+<clipPath id="b3" clipPathUnits="objectBoundingBox"><path d="M0.6,0.02 C0.85,0.06 0.97,0.3 0.95,0.55 C0.93,0.8 0.75,0.98 0.5,0.97 C0.25,0.96 0.05,0.85 0.03,0.6 C0.01,0.35 0.15,0.2 0.3,0.1 C0.4,0.04 0.5,0.01 0.6,0.02Z"/></clipPath>
+<symbol id="wv" viewBox="0 0 160 40"><path d="M12,20 C32,4 52,4 72,20 S112,36 132,20 S150,8 150,8" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/></symbol>
+</defs></svg>
+<header>
+<svg class="art" viewBox="0 0 400 250" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="30"><g id="w"><path stroke="#cdbff0" d="M20,50 C70,0 120,0 170,50 S270,100 320,50 S370,20 380,30"/><path stroke="#c8f169" transform="translate(0,34)" d="M20,50 C70,0 120,0 170,50 S270,100 320,50 S370,20 380,30"/><path stroke="#ff5a1f" transform="translate(0,68)" d="M20,50 C70,0 120,0 170,50 S270,100 320,50 S370,20 380,30"/><path stroke="#f4a3d6" transform="translate(0,102)" d="M20,50 C70,0 120,0 170,50 S270,100 320,50 S370,20 380,30"/><path stroke="#2f8f7a" transform="translate(0,136)" d="M20,50 C70,0 120,0 170,50 S270,100 320,50 S370,20 380,30"/></g></svg>
+<h1>Atlas de Descobertas</h1>
+<p>O que aprendi sobre o mundo conversando com pessoas de diferentes países. Cada página reúne o que uma pessoa me contou sobre o lugar onde vive.</p>
+<div class="stats"><span><b id="nc">0</b>países</span><span><b id="np">0</b>pessoas</span></div>
+<div class="collage" id="collage" aria-hidden="true"></div>
+</header>
+<div class="layout">
+<nav aria-label="Índice"><div id="index"></div></nav>
+<main>
+<div class="filters" id="filters" role="group" aria-label="Filtrar por subcategoria"></div>
+<div id="countries"></div>
+<p class="empty" id="empty">Nenhum país tem essa subcategoria ainda.</p>
+<p class="note">O código, como ETH-001, identifica a pessoa com quem conversei; quem chega depois do mesmo país ganha o número seguinte, como ETH-002. Cada informação vem de uma única pessoa, em uma conversa. Ela mostra o país visto por essa pessoa e não vale como retrato do país inteiro.</p>
+</main>
+</div>
+<script src="data.js"></script>
+<script>
+var active=null;
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function slug(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-")}
+function isoOf(n){for(var k=0;k<DATA.length;k++){if(DATA[k].n===n)return DATA[k].iso||""}return""}
+function flag(n){var iso=isoOf(n);return iso?'<img class="flag" src="https://flagcdn.com/w160/'+iso+'.png" srcset="https://flagcdn.com/w320/'+iso+'.png 2x" alt="Bandeira: '+esc(n)+'">':""}
+function colors(n){var h=0;for(var k=0;k<n.length;k++)h=(h*31+n.charCodeAt(k))>>>0;var a=h%360;return["hsl("+a+" 55% 62%)","hsl("+((a+50)%360)+" 70% 55%)"]}
+function render(){
+var out="",shown=0;
+var G={},order=[];
+DATA.forEach(function(p){if(!G[p.n]){G[p.n]=[];order.push(p.n)}G[p.n].push(p)});
+order.forEach(function(n){
+var ps=G[n],blocks="";
+ps.forEach(function(p){
+var items=p.i.filter(function(x){return !active||x[0]===active});
+if(!items.length)return;
+blocks+='<div class="person"><p class="code">'+esc(p.id)+'</p><dl>'+items.map(function(x){return '<div class="row"><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join("")+'</dl></div>';
+});
+if(!blocks)return;shown++;
+var cc=colors(n);
+out+='<section class="country" id="'+slug(n)+'" style="--c1:'+cc[0]+';--c2:'+cc[1]+'"><svg class="sq" viewBox="0 0 160 76" aria-hidden="true"><use href="#wv" style="color:var(--c2)" y="0" width="160" height="40"/><use href="#wv" style="color:var(--c1)" y="32" width="160" height="40"/></svg><h2>'+flag(n)+esc(n)+'</h2><p class="meta"><span>'+esc(ps[0].c)+'</span></p>'+blocks+'</section>';
+});
+document.getElementById("countries").innerHTML=out;
+document.getElementById("empty").style.display=shown?"none":"block";
+}
+function build(){
+var uniq={};DATA.forEach(function(p){uniq[p.n]=1});
+var names=Object.keys(uniq);
+document.getElementById("nc").textContent=names.length;
+document.getElementById("np").textContent=DATA.length;
+document.getElementById("collage").innerHTML=names.map(function(n){return flag(n)}).join("");
+var cats={},cons={},seen={};
+DATA.forEach(function(p){if(!seen[p.n]){seen[p.n]=1;(cons[p.c]=cons[p.c]||[]).push(p)}p.i.forEach(function(x){cats[x[0]]=1})});
+var idx="";
+Object.keys(cons).sort().forEach(function(k){idx+="<h3>"+esc(k)+"</h3>"+cons[k].map(function(p){return '<a href="#'+slug(p.n)+'">'+flag(p.n)+esc(p.n)+"</a>"}).join("")});
+document.getElementById("index").innerHTML=idx;
+var fh='<button aria-pressed="true" data-c="">Tudo</button>'+Object.keys(cats).sort().map(function(k){return '<button aria-pressed="false" data-c="'+esc(k)+'">'+esc(k)+"</button>"}).join("");
+var fb=document.getElementById("filters");fb.innerHTML=fh;
+fb.addEventListener("click",function(e){
+var b=e.target.closest("button");if(!b)return;
+active=b.getAttribute("data-c")||null;
+fb.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+render();
+});
+render();
+}
+build();
+</script>
+</body>
+</html>
